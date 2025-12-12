@@ -1,0 +1,9 @@
+[project]
+name = "google-adk-sequential-agent"
+version = "0.1.0"
+description = "Learn how to build sequential agents with Google ADK"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-adk>=1.20.0",
+]

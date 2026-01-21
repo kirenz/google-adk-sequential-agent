@@ -110,14 +110,13 @@ Open the `agent.py` file. Unlike a simple single agent, this project demonstrate
 
 ```python
 from google.adk.agents.llm_agent import Agent
-from google.adk.agents.llm_agent import LlmAgent
 from google.adk.agents.sequential_agent import SequentialAgent
 
 GEMINI_MODEL="gemini-2.5-flash"
 
 # Define Sub-Agents for each step of the pipeline
 
-code_writer_agent = LlmAgent(
+code_writer_agent = Agent(
     model=GEMINI_MODEL,
     name='code_writer_agent',
     description="You write Python code.",
@@ -125,7 +124,7 @@ code_writer_agent = LlmAgent(
     output_key="generated_code"  # Output passed to next agent
 )
 
-code_reviewer_agent = LlmAgent(
+code_reviewer_agent = Agent(
     model=GEMINI_MODEL,
     name='code_reviewer_agent',
     description="You review Python code.",
@@ -133,7 +132,7 @@ code_reviewer_agent = LlmAgent(
     output_key="review_comments"  # Output passed to next agent
 )
 
-code_refactorer_agent = LlmAgent(
+code_refactorer_agent = Agent(
     model=GEMINI_MODEL,
     name='code_refactorer_agent',
     description="You refactor Python code based on review comments.",

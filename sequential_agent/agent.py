@@ -1,5 +1,4 @@
 from google.adk.agents.llm_agent import Agent
-from google.adk.agents.llm_agent import LlmAgent
 from google.adk.agents.sequential_agent import SequentialAgent
 
 GEMINI_MODEL="gemini-2.5-flash"
@@ -8,7 +7,7 @@ GEMINI_MODEL="gemini-2.5-flash"
 
 ## Code Writer Agent
 
-code_writer_agent = LlmAgent(
+code_writer_agent = Agent(
     model=GEMINI_MODEL,
     name='code_writer_agent',
     description="You write Python code.",
@@ -24,7 +23,7 @@ code_writer_agent = LlmAgent(
 
 ## Code Reviewer Agent
 
-code_reviewer_agent = LlmAgent(
+code_reviewer_agent = Agent(
     model=GEMINI_MODEL,
     name='code_reviewer_agent',
     description="You review Python code.",
@@ -45,7 +44,7 @@ code_reviewer_agent = LlmAgent(
 
 ## Code Refactorer Agent
 
-code_refactorer_agent = LlmAgent(
+code_refactorer_agent = Agent(
     model=GEMINI_MODEL,
     name='code_refactorer_agent',
     description="You refactor Python code based on review comments.",
